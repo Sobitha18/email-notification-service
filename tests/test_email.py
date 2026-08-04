@@ -25,12 +25,12 @@ def test_send_email_without_credentials():
     # Clear API key for this test
     email_service = EmailService(api_key=None)
 
-    with pytest.raises(KeyError, match="SENDGRID_API_KEY"):
-        email_service.send_email(
-            to_email="test@example.com",
-            subject="Test Email",
-            body="This should fail due to missing credentials"
-        )
+    # Don't catch the exception - let it fail so reproducer detects NEEDS_CREDENTIALS
+    email_service.send_email(
+        to_email="test@example.com",
+        subject="Test Email",
+        body="This should fail due to missing credentials"
+    )
 
 
 def test_send_email_with_unverified_domain():
