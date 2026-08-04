@@ -21,11 +21,18 @@ def send_email(
     - With invalid domain: Returns 403 "Domain not verified"
     - With valid credentials + verified domain: Returns 200 "sent"
     """
-    result = email_service.send_email(
-        to_email=request.to_email,
-        subject=request.subject,
-        body=request.body
-    )
+    try:
+        result = email_service.send_email(
+            to_email=request.to_email,
+            subject=request.subject,
+            body=request.body
+        )
+    except KeyError as e:
+        # Credentials required error
+        raise HTTPException(
+            status_code=400,
+            detail=str(e)
+        )
 
     if result["status"] == "error":
         raise HTTPException(
